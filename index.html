@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المختار من الإقناع | الموسوعة الفقهية الشاملة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* ================= 1. أساسيات التصميم (Global Styles) ================= */
+        :root {
+            --main-color: #1a5f7a;       /* لون أزرق غامق وقور */
+            --secondary-color: #159895;  /* لون تركواز */
+            --accent-color: #ffc93c;     /* أصفر ذهبي للتمييز */
+            --bg-body: #f0f2f5;
+            --white: #ffffff;
+            --dark-text: #2c3e50;
+            --light-text: #ecf0f1;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--dark-text);
+            margin: 0;
+            padding: 0;
+            line-height: 2;
+            font-size: 18px;
+            overflow-x: hidden;
+        }
+
+        /* ================= 2. الهيدر وشريط التقدم ================= */
+        header {
+            background: linear-gradient(135deg, #002b5b, #1a5f7a);
+            color: var(--white);
+            padding: 60px 20px;
+            text-align: center;
+            position: relative;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+            margin-bottom: 50px;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInDown 1s ease;
+        }
+
+        header p {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        /* شريط القراءة العلوي */
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background: #ccc;
+            position: fixed;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--accent-color);
+            width: 0%;
+        }
+
+        /* ================= 3. الحاويات والكروت (Layout) ================= */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+        }
+
+        .lesson-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            position: relative;
+            border-top: 5px solid var(--secondary-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            opacity: 0; /* للأنيميشن */
+            transform: translateY(50px); /* للأنيميشن */
+        }
+
+        /* كلاس هيضاف بالجافاسكريبت عشان يظهر العناصر */
+        .lesson-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .lesson-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        /* ================= 4. تنسيق النصوص والعناوين ================= */
+        .lesson-title {
+            color: var(--main-color);
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .lesson-title span {
+            background: var(--secondary-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            margin-left: 15px;
+            vertical-align: middle;
+        }
+
+        h3 {
+            color: #d35400;
+            font-size: 1.8rem;
+            margin-top: 40px;
+            background: #fdf2e9;
+            padding: 10px 20px;
+            border-radius: 8px;
+            border-right: 5px solid #d35400;
+            display: inline-block;
+        }
+
+        p { margin-bottom: 20px; }
+
+        .highlight {
+            background-color: #fff3cd;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-weight: bold;
+            color: #856404;
+        }
+
+        /* ================= 5. القوائم والجداول (تفاصيل المياه) ================= */
+        /* قائمة مصادر المياه */
+        .water-sources {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .source-item {
+            background: #e0f7fa;
+            color: #006064;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            border: 2px solid #b2ebf2;
+            transition: 0.3s;
+        }
+
+        .source-item:hover {
+            background: #00bcd4;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* أقسام المياه الأربعة */
+        .water-types-box {
+            border: 2px dashed var(--main-color);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .type-row {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .type-row:last-child { border-bottom: none; }
+
+        .type-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--main-color);
+        }
+
+        /* ================= 6. الصور ================= */
+        .img-container {
+            width: 100%;
+            height: 350px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+            border: 5px solid #fff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .img-container:hover img {
+            transform: scale(1.1);
+        }
+
+        /* ================= 7. الأسئلة التفاعلية (Quiz) ================= */
+        .quiz-box {
+            background: linear-gradient(to right, #ffffff, #f9f9f9);
+            border: 2px solid var(--secondary-color);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 40px;
+        }
+
+        .quiz-header {
+            font-weight: bold;
+            color: var(--secondary-color);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        .quiz-options label {
+            display: block;
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 1px solid #ddd;
+            transition: all 0.2s;
+        }
+
+        .quiz-options label:hover {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .check-answer-btn {
+            background: var(--main-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 15px;
+            width: 100%;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .check-answer-btn:hover {
+            background: var(--accent-color);
+            color: #333;
+        }
+
+        .result-msg {
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: center;
+            font-size: 1.2rem;
+            display: none;
+        }
+
+        /* ================= 8. زر الصعود للأعلى ================= */
+        #scrollTopBtn {
+            display: none;
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 99;
+            font-size: 18px;
+            border: none;
+            outline: none;
+            background-color: var(--accent-color);
+            color: var(--dark-text);
+            cursor: pointer;
+            padding: 15px;
+            border-radius: 50%;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            font-weight: bold;
+        }
+
+        #scrollTopBtn:hover {
+            background-color: var(--main-color);
+            color: white;
+        }
+
+        /* ================= 9. الأنيميشن ================= */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* الفوتر */
+        footer {
+            background: var(--main-color);
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 80px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="myBar"></div>
+    </div>
+
+    <header>
+        <h1>المختار من الإقناع</h1>
+        <p>المنهج الكامل في الفقه الشافعي | الصف الأول الثانوي</p>
+        <p style="font-size: 1rem; color: #ccc;">(الجزء الأول: كتاب الطهارة)</p>
+    </header>
+
+    <div class="container">
+
+        <div class="lesson-card visible">
+            <h2 class="lesson-title"><span>الدرس 1</span> المياه التي يجوز التطهير بها</h2>
+            
+            <div class="img-container">
+                <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="صورة مياه">
+            </div>
+
+            <p>أول حاجة لازم تعرفها يا بطل، إن المياه هي "الآلة" اللي بنتطهر بيها. العلماء حصروا المياه اللي ينفع نستخدمها في 7 أنواع، بنسميها <strong>"مصادر المياه"</strong>:</p>
+
+            <div class="water-sources">
+                <div class="source-item">1. ماء السماء (المطر)</div>
+                <div class="source-item">2. ماء البحر (المالح)</div>
+                <div class="source-item">3. ماء النهر (العذب)</div>
+                <div class="source-item">4. ماء البئر</div>
+                <div class="source-item">5. ماء العين</div>
+                <div class="source-item">6. ماء الثلج</div>
+                <div class="source-item">7. ماء البرد</div>
+            </div>
+
+            <p style="text-align: center; font-style: italic; color: #777;">(أي مية تانية غير دول، زي مية الورد أو العصير، مينفعش نتوضأ بيها)</p>
+
+            <h3>أقسام المياه الأربعة (حكم الاستعمال):</h3>
+            <p>مش كل مية من المصادر دي ينفع نستخدمها علطول، بتتقسم لـ 4 أقسام حسب حالتها:</p>
+
+            <div class="water-types-box">
+                <div class="type-row">
+                    <div class="type-title">1. الماء الطهور (المطلق)</div>
+                    <p><strong>تعريفه:</strong> هو الطاهر في نفسه، والمطهر لغيره، وغير مكروه استعماله.</p>
+                    <p><strong>حكمه:</strong> يصح التطهر به (وضوء وغسل) بلا كراهة. وده الأصل في المياه.</p>
+                </div>
+
+                <div class="type-row">
+                    <div class="type-title">2. الماء المشمس</div>
+                    <p><strong>تعريفه:</strong> هو ماء طهور برضه، بس سخنته الشمس في إناء معدني (نحاس أو حديد) في بلاد حارة.</p>
+                    <p><strong>حكمه:</strong> <span class="highlight">مكروه</span> شرعاً (في البدن فقط)؛ لأنه بيسبب مرض "البرص" (بياض في الجلد).</p>
+                    <p><strong>شرطه:</strong> يزول حكم الكراهة لو المية بردت.</p>
+                </div>
+
+                <div class="type-row">
+                    <div class="type-title">3. الماء الطاهر (غير المطهر)</div>
+                    <p><strong>تعريفه:</strong> مية نظيفة بس فقدت قدرتها على التطهير. وله نوعين:</p>
+                    <ul>
+                        <li><strong>المستعمل:</strong> الماء القليل المستعمل في فرض الطهارة (اللي نزل من وشك وأنت بتتوضأ).</li>
+                        <li><strong>المتغير:</strong> ماء خالطه شيء طاهر (زي شاي، صابون، زعفران) فغير صفاته (لون أو طعم أو ريح) تغيراً فاحشاً.</li>
+                    </ul>
+                    <p><strong>حكمه:</strong> طاهر (ينفع نشربه أو نطبخ بيه) لكن <span style="color:red; font-weight:bold;">لا يصح</span> الوضوء به.</p>
+                </div>
+
+                <div class="type-row">
+                    <div class="type-title">4. الماء المتنجس</div>
+                    <p><strong>تعريفه:</strong> ماء حلت فيه نجاسة (بول، دم، خمر).</p>
+                    <ul>
+                        <li>لو الماء قليل (أقل من القلتين): ينجس فوراً بمجرد الملاقات.</li>
+                        <li>لو الماء كثير (قلتين فأكثر): لا ينجس إلا لو تغير طعمه أو لونه أو ريحه بالنجاسة.</li>
+                    </ul>
+                    <p><strong>حكمه:</strong> لا يجوز استعماله في أي شيء (لا عبادة ولا شرب).</p>
+                </div>
+            </div>
+
+            <div class="quiz-box">
+                <div class="quiz-header">سؤال عالماشي:</div>
+                <p>مياه البحر مالحة جداً، هل يجوز الوضوء بها؟</p>
+                <div class="quiz-options">
+                    <label><input type="radio" name="q1" value="wrong"> لا، لأن الملح يغير طعمها.</label>
+                    <label><input type="radio" name="q1" value="correct"> نعم يجوز، لأنها ماء طهور.</label>
+                    <label><input type="radio" name="q1" value="wrong"> يصح مع الكراهة.</label>
+                </div>
+                <button class="check-answer-btn" onclick="checkAnswer(this, 'correct')">شوف الإجابة</button>
+                <div class="result-msg"></div>
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <h2 class="lesson-title"><span>الدرس 2</span> طهارة الجلود والأواني</h2>
+            
+            <div class="img-container">
+                <img src="https://images.unsplash.com/photo-1605218427368-333555239502?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="جلود وأواني">
+            </div>
+
+            <h3>أولاً: الدباغ (تطهير الجلود)</h3>
+            <p>لو عندنا خروف مات لوحده (ميتة)، جلده نجس. هل نرميه؟ الشافعية قالوا لأ.</p>
+            <ul>
+                <li><strong>القاعدة:</strong> "أيما إهاب (جلد) دُبغ فقد طهر". الدباغ بيحول الجلد النجس لجلد طاهر.</li>
+                <li><strong>الاستثناء:</strong> جلد الكلب والخنزير، لا يطهر أبداً، لا بالغسل ولا بالدباغ.</li>
+                <li><strong>ما يطهر بالعظم والشعر:</strong> الدباغ بيطهر "الجلد" بس، لكن شعر الميتة وعظمها بيفضل نجس (إلا شعر الآدمي فهو طاهر حياً وميتاً).</li>
+            </ul>
+
+            <h3>ثانياً: استعمال أواني الذهب والفضة</h3>
+            <p>الحكم هنا صارم وواضح جداً:</p>
+            <ul>
+                <li><strong>يحرم:</strong> استعمال أواني الذهب والفضة في الأكل والشرب (للرجال والنساء سواء). حتى لو "مغرفة" صغيرة أو "كوباية".</li>
+                <li><strong>يجوز:</strong> اقتناء واستعمال الأواني المصنوعة من الجواهر الغالية (ياقوت، زمرد، كريستال) حتى لو كانت أغلى من الذهب، لأن النص ورد في الذهب والفضة بس.</li>
+            </ul>
+        </div>
+
+        <div class="lesson-card">
+            <h2 class="lesson-title"><span>الدرس 3</span> السواك</h2>
+            
+            <div class="img-container">
+                <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9dd908?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="السواك">
+            </div>
+
+            <p>السواك سنة عظيمة عن النبي ﷺ، والأفضل يكون من عود "الأراك".</p>
+            
+            <p><strong>1. حكمه العام:</strong> مستحب في كل حال.</p>
+            <p><strong>2. الاستثناء (المكروه):</strong> يكره للصائم بعد الزوال (من أذان الظهر للمغرب).<br>
+            <em>العلة:</em> لأن "خلوف" (تغير رائحة) فم الصائم أطيب عند الله من ريح المسك، فمش عايزين نضيعها.</p>
+
+            <p><strong>3. المواضع التي يتأكد فيها (مستحب جداً):</strong></p>
+            <ul>
+                <li>عند تغير رائحة الفم (من سكوت طويل أو أكل له رائحة).</li>
+                <li>عند الاستيقاظ من النوم.</li>
+                <li>عند القيام إلى الصلاة.</li>
+                <li>عند قراءة القرآن.</li>
+            </ul>
+            
+            <div class="quiz-box">
+                <div class="quiz-header">سؤال:</div>
+                <p>هل يجوز استخدام السواك بعد صلاة العصر في رمضان؟</p>
+                <div class="quiz-options">
+                    <label><input type="radio" name="q2" value="wrong"> نعم، مستحب.</label>
+                    <label><input type="radio" name="q2" value="correct"> مكروه عند الشافعية.</label>
+                    <label><input type="radio" name="q2" value="wrong"> حرام.</label>
+                </div>
+                <button class="check-answer-btn" onclick="checkAnswer(this, 'correct')">شوف الإجابة</button>
+                <div class="result-msg"></div>
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <h2 class="lesson-title"><span>الدرس 4</span> فروض وسنن الوضوء</h2>
+            
+            <div class="img-container">
+                <img src="https://images.unsplash.com/photo-1564426860010-8b43f4738562?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="الوضوء">
+            </div>
+
+            <p>الوضوء هو المفتاح. ركز عشان ده أهم جزء في العبادة.</p>
+
+            <h3>أولاً: شروط الوضوء (لابد منها قبل البدء):</h3>
+            <p>الإسلام، التمييز، النقاء من الحيض والنفاس، عدم وجود مانع يمنع وصول الماء للبشرة (زي المانيكير أو الشمع)، والعلم بفرضيته.</p>
+
+            <h3>ثانياً: فروض (أركان) الوضوء الستة:</h3>
+            <div style="background:#e8f8f5; padding:20px; border-radius:10px;">
+                <ol>
+                    <li><strong>النية:</strong> محلها القلب (نويت فرض الوضوء) عند غسل أول جزء من الوجه.</li>
+                    <li><strong>غسل الوجه:</strong> من منابت الشعر للدقن، ومن الأذن للأذن.</li>
+                    <li><strong>غسل اليدين إلى المرفقين:</strong> لازم المية تغطي الكوع.</li>
+                    <li><strong>مسح بعض الرأس:</strong> ولو شعرة واحدة في حدود الرأس.</li>
+                    <li><strong>غسل الرجلين إلى الكعبين:</strong> العظمتين البارزين.</li>
+                    <li><strong>الترتيب:</strong> لازم بنفس التسلسل ده.</li>
+                </ol>
+            </div>
+
+            <h3>ثالثاً: سنن الوضوء (من فعلها أثيب):</h3>
+            <p>وهي كثيرة، منها: التسمية، غسل الكفين، المضمضة والاستنشاق، مسح جميع الرأس، مسح الأذنين، تخليل اللحية الكثة، تخليل الأصابع، التيامن، التثليث (3 مرات)، الموالاة (السرعة).</p>
+
+            <div class="quiz-box">
+                <div class="quiz-header">سؤال فني:</div>
+                <p>لو واحد نسي يغسل كوعه وهو بيغسل إيده، وضوءه ايه؟</p>
+                <div class="quiz-options">
+                    <label><input type="radio" name="q3" value="correct"> باطل، لأن غسل المرفقين فرض.</label>
+                    <label><input type="radio" name="q3" value="wrong"> صحيح، بس عليه ذنب.</label>
+                </div>
+                <button class="check-answer-btn" onclick="checkAnswer(this, 'correct')">شوف الإجابة</button>
+                <div class="result-msg"></div>
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <h2 class="lesson-title"><span>الدرس 5</span> الاستنجاء وآداب الخلاء</h2>
+            
+            <p>الاستنجاء هو قطع الأذى الخارج من السبيلين.</p>
+
+            <h3>وسائل الاستنجاء:</h3>
+            <ul>
+                <li><strong>الماء:</strong> هو الأفضل لأنه يزيل العين والأثر.</li>
+                <li><strong>الحجر (أو المناديل):</strong> يسمى استجمار. ويشترط له:
+                    <ul>
+                        <li>أن يكون بثلاث مسحات فأكثر.</li>
+                        <li>أن ينقي المحل.</li>
+                        <li>ألا يجف الخارج، ولا ينتقل عن محله.</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h3>آداب دخول الخلاء (الحمام):</h3>
+            <ul>
+                <li>تقديم الرجل اليسرى عند الدخول واليمنى عند الخروج.</li>
+                <li>عدم حمل ما فيه اسم الله.</li>
+                <li>السكوت أثناء قضاء الحاجة.</li>
+                <li>عدم استقبال القبلة أو استدبارها (في الصحراء).</li>
+                <li>تجنب قضاء الحاجة في: الماء الراكد، الطريق، الظل، تحت الشجر المثمر.</li>
+            </ul>
+        </div>
+        <div style="text-align: center; margin: 60px 0;">
+    <a href="part2.html" style="
+        text-decoration: none;
+        background-color: var(--accent-color);
+        color: #2c3e50;
+        padding: 20px 50px;
+        font-size: 1.6rem;
+        font-weight: 900;
+        border-radius: 50px;
+        box-shadow: 0 10px 25px rgba(255, 201, 60, 0.4);
+        transition: all 0.3s ease;
+        display: inline-block;
+        border: 4px solid white;
+    "
+    onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 15px 35px rgba(255, 201, 60, 0.6)';"
+    onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 10px 25px rgba(255, 201, 60, 0.4)';"
+    >
+        الانتقال للجزء الثاني: الغسل والتيمم ⬅️
+    </a>
+</div>
+    </div>
+
+    <button onclick="topFunction()" id="scrollTopBtn" title="Go to top">⬆</button>
+
+    <footer>
+        <p>تم إعداد هذا الشرح المطور لمادة الفقه الشافعي - الصف الأول الثانوي</p>
+        <p>© 2025 جميع الحقوق محفوظة</p>
+    </footer>
+
+    <script>
+        // 1. كود شريط التقدم (Scroll Progress Bar)
+        window.onscroll = function() {
+            updateProgressBar();
+            scrollFunction();
+            reveal();
+        };
+
+        function updateProgressBar() {
+            var winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            var scrolled = (winScroll / height) * 100;
+            document.getElementById("myBar").style.width = scrolled + "%";
+        }
+
+        // 2. كود زر الصعود للأعلى
+        var mybutton = document.getElementById("scrollTopBtn");
+
+        function scrollFunction() {
+            if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+                mybutton.style.display = "block";
+            } else {
+                mybutton.style.display = "none";
+            }
+        }
+
+        function topFunction() {
+            document.body.scrollTop = 0;
+            document.documentElement.scrollTop = 0;
+        }
+
+        // 3. كود ظهور العناصر عند السكرول (Animation on Scroll)
+        function reveal() {
+            var reveals = document.querySelectorAll(".lesson-card");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("visible");
+                }
+            }
+        }
+        // تشغيل الدالة مرة واحدة في البداية
+        reveal();
+
+        // 4. كود التحقق من الأسئلة (Quiz Logic)
+        function checkAnswer(btn, correctAnswer) {
+            var container = btn.parentElement;
+            var options = container.querySelectorAll('input[type="radio"]');
+            var selectedValue = null;
+            var resultMsg = container.querySelector('.result-msg');
+
+            // نشوف المستخدم اختار ايه
+            for (var i = 0; i < options.length; i++) {
+                if (options[i].checked) {
+                    selectedValue = options[i].value;
+                    break;
+                }
+            }
+
+            resultMsg.style.display = "block";
+            
+            if (!selectedValue) {
+                resultMsg.innerText = "⚠️ من فضلك اختار إجابة الأول!";
+                resultMsg.style.color = "#f39c12";
+                return;
+            }
+
+            if (selectedValue === correctAnswer) {
+                resultMsg.innerText = "🎉 برافو عليك! إجابة صحيحة.";
+                resultMsg.style.color = "green";
+                btn.style.background = "#27ae60";
+                btn.innerText = "صح ✔️";
+            } else {
+                resultMsg.innerText = "❌ إجابة خاطئة، ركز وحاول تاني.";
+                resultMsg.style.color = "red";
+                btn.style.background = "#c0392b";
+            }
+        }
+    </script>
+</body>
+</html>
